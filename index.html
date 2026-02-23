@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sindhi Songs — Music Player</title>
+    <link rel="icon" href="./logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" aria-label="Main navigation">
+            <header class="brand">
+                <img src="./logo.png" alt="Sindhi Songs logo" class="brand-logo">
+                <h1 class="brand-title">Sindhi Songs</h1>
+            </header>
+            <nav class="nav" aria-label="Primary">
+                <button class="nav-option active" aria-pressed="true"><i class="fa-solid fa-house"></i><span>Home</span></button>
+                <button class="nav-option"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></button>
+            </nav>
+
+            <section class="library">
+                <div class="lib-header">
+                    <div class="lib-left">
+                        <img src="./library_icon.png" alt="library icon">
+                        <strong>Library</strong>
+                    </div>
+                    <div class="lib-actions">
+                        <button class="icon-btn" title="Add playlist"><i class="fa-solid fa-plus"></i></button>
+                        <button class="icon-btn" title="Import"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="lib-box">
+                    <div class="box">
+                        <p class="box-p1">Create your first playlist</p>
+                        <p class="box-p2">It's easy — we'll help you</p>
+                        <div style="display:flex;gap:0.5rem;align-items:center">
+                            <input id="newPlaylistName" type="text" placeholder="New playlist name" style="flex:1;padding:0.35rem;border-radius:8px;border:0;background:#2a2a2a;color:#fff">
+                            <button id="createPlaylistBtn" class="badge">Create</button>
+                        </div>
+                    </div>
+
+                    <div class="box" style="margin-top:0.6rem">
+                        <p class="box-p1">Your playlists</p>
+                        <ul id="playlists" class="playlists" role="list"></ul>
+                    </div>
+                </div>
+            </section>
+        </aside>
+
+        <main class="maincontent">
+            <header class="topbar">
+                <div class="nav-controls">
+                    <button class="btn-ghost" disabled aria-disabled="true"><img src="./back.png" alt="Back"></button>
+                    <button class="btn-ghost hide-sm" disabled aria-disabled="true"><img src="./forward2_icon.png" alt="Forward"></button>
+                </div>
+                <div style="flex:1;margin:0 1rem;display:flex;align-items:center">
+                    <input id="searchInput" class="search-input" placeholder="Search tracks or artists..." aria-label="Search tracks">
+                </div>
+                <div class="top-actions">
+                    <button id="addTrackBtn" class="badge">Add Track</button>
+                    <input id="fileInput" type="file" accept="audio/*,video/*" style="display:none" multiple>
+                    <button class="icon-btn" aria-label="Account"><i class="fa-regular fa-user"></i></button>
+                </div>
+            </header>
+
+            <section class="section">
+                <h2>Recently played</h2>
+                <div class="cards-container">
+                    <article class="card">
+                        <img src="./card1img.jpeg" class="card-img" alt="Playlist">
+                        <h3 class="card-title">Top 50 Global</h3>
+                        <p class="card-info">Daily updates of the most played tracks.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Trending near you</h2>
+                <div class="cards-container">
+                    <article class="card"><img src="./card2img.jpeg" class="card-img" alt=""><h3 class="card-title">Top 50</h3><p class="card-info">Most played tracks.</p></article>
+                    <article class="card"><img src="./card3img.jpeg" class="card-img" alt=""><h3 class="card-title">Top Artists</h3><p class="card-info">Discover artists near you.</p></article>
+                    <article class="card"><img src="./card4img.jpeg" class="card-img" alt=""><h3 class="card-title">New Releases</h3><p class="card-info">Latest songs and albums.</p></article>
+                </div>
+            </section>
+
+            <section class="section">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem">
+                    <h2 style="margin:0">Tracks</h2>
+                    <div class="category-filters">
+                        <label style="font-size:0.9rem;color:var(--muted);margin-right:0.5rem">Category:</label>
+                        <select id="categoryFilter" style="padding:0.4rem 0.8rem;border-radius:8px;border:1px solid #333;background:#202020;color:#fff;cursor:pointer">
+                            <option value="all">All Genres</option>
+                            <option value="folk">Folk</option>
+                            <option value="classical">Classical</option>
+                            <option value="modern">Modern</option>
+                            <option value="devotional">Devotional</option>
+                            <option value="pop">Pop</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="tracksList" class="tracks-list"></div>
+            </section>
+
+            <footer class="page-footer">
+                <div class="line"></div>
+            </footer>
+        </main>
+
+        <div class="music-player" role="region" aria-label="Music player">
+            <div class="now-playing">
+                <img src="./logo.png" alt="cover" class="cover">
+                <div class="track-info">
+                    <div class="track-title">Sindhi — Songs</div>
+                    <div class="track-artist">Sindhari</div>
+                </div>
+            </div>
+
+            <div class="player">
+                <div class="player-controls">
+                    <button class="control-btn shuffle" id="shuffleBtn" title="Shuffle" aria-pressed="false"><i class="fa-solid fa-shuffle"></i></button>
+                    <button class="control-btn prev" title="Previous"><i class="fa-solid fa-backward"></i></button>
+                    <button class="control-btn play" id="playBtn" aria-pressed="false" title="Play/Pause"><i class="fa-solid fa-play" id="playIcon"></i></button>
+                    <button class="control-btn next" title="Next"><i class="fa-solid fa-forward"></i></button>
+                    <button class="control-btn repeat" id="repeatBtn" title="Repeat Off" aria-pressed="false" data-mode="off"><i class="fa-solid fa-repeat"></i></button>
+                </div>
+                <div class="playback">
+                    <span class="current-time">00:00</span>
+                    <input class="progress-bar" type="range" min="0" max="0" value="0">
+                    <span class="total-time">00:00</span>
+                </div>
+            </div>
+
+            <div class="right-controls">
+                <div class="volume">
+                    <i class="fa-solid fa-volume-high" id="volumeIcon"></i>
+                    <input class="control-range" id="volumeRange" type="range" min="0" max="100" value="80">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN AUDIO ELEMENT -->
+    <audio id="mainAudio" preload="auto" controls style="display:none"></audio>
+    <!-- Media modal for video playback -->
+    <div id="mediaModal" class="media-modal" aria-hidden="true">
+        <div class="media-modal-content">
+            <button id="modalClose" class="modal-close" aria-label="Close media">×</button>
+            <video id="modalVideo" controls playsinline style="width:100%;height:auto;max-height:80vh;background:#000"></video>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

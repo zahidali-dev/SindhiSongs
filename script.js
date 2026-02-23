@@ -81,14 +81,8 @@ function loadSavedTracksFromStorage(){ try{ const raw = localStorage.getItem('si
 
 function combinedTracks(){ return [...savedTracks, ...sessionTracks, ...TRACKS]; }
 
-// DEFAULT TRACKS (includes files you added in Assets)
-const TRACKS = [
-  { id: 'sadam', title: 'Sadam', artist: 'Unknown', src: './Assets/sadam.mp3', cover: './Assets/card1img.jpeg', category: 'folk' },
-  { id: 'rajab', title: 'Rajab', artist: 'Unknown', src: './Assets/rajab.mp3', cover: './Assets/card2img.jpeg', category: 'classical' },
-  { id: 't1', title: 'Sindhi Song 1', artist: 'Unknown', src: './Assets/rajab.mp3', cover: './Assets/card1img.jpeg', category: 'modern' },
-  { id: 't2', title: 'Sindhi Song 2', artist: 'Artist 2', src: './Assets/sadam.mp3', cover: './Assets/card2img.jpeg', category: 'devotional' },
-  { id: 't3', title: 'Sindhi Song 3', artist: 'Artist 3', src: './Assets/rajab.mp3', cover: './Assets/card3img.jpeg', category: 'pop' }
-];
+// DEFAULT TRACKS (add your audio files to the repository root and list them here)
+const TRACKS = [];
 
 // basic player controls
 let activePlaylistId = null;
@@ -286,7 +280,7 @@ function renderTracks(){
     const div=document.createElement('div');
     div.className='track-item';
     div.dataset.id = t.id;
-    const cover = t.cover || './Assets/card1img.jpeg';
+    const cover = t.cover || './card1img.jpeg';
     const categoryBadge = t.category ? `<span class="category-badge">${t.category}</span>` : '';
     div.innerHTML = `
     <img src="${cover}" alt="${t.title}" class="track-cover">
@@ -370,7 +364,7 @@ function updateNowPlaying(track){
   const titleEl = document.querySelector('.now-playing .track-title');
   const artistEl = document.querySelector('.now-playing .track-artist');
   
-  if (coverEl) coverEl.src = track.cover || './Assets/card1img.jpeg';
+  if (coverEl) coverEl.src = track.cover || './card1img.jpeg';
   if (titleEl) titleEl.textContent = track.title || 'Unknown';
   if (artistEl) artistEl.textContent = track.artist || 'Unknown Artist';
 }
@@ -601,7 +595,7 @@ if (searchInput){
       const div=document.createElement('div');
       div.className='track-item';
       div.dataset.id = t.id;
-      const cover=t.cover||'./Assets/card1img.jpeg';
+      const cover=t.cover||'./card1img.jpeg';
       const categoryBadge = t.category ? `<span class="category-badge">${t.category}</span>` : '';
       div.innerHTML = `
         <img src="${cover}" alt="${t.title}" class="track-cover">
@@ -691,7 +685,7 @@ if (categoryFilter) {
       const div=document.createElement('div');
       div.className='track-item';
       div.dataset.id = t.id;
-      const cover=t.cover||'./Assets/card1img.jpeg';
+      const cover=t.cover||'./card1img.jpeg';
       const categoryBadge = t.category ? `<span class="category-badge">${t.category}</span>` : '';
       div.innerHTML = `
         <img src="${cover}" alt="${t.title}" class="track-cover">
@@ -742,7 +736,7 @@ if (fileInput && addTrackBtn){
           artist:'', 
           fileId, 
           mime: f.type, 
-          cover:'./Assets/card1img.jpeg',
+          cover:'./card1img.jpeg',
           category: selectedCategory
         }); 
         saveSavedTracksToStorage(); 
@@ -773,7 +767,7 @@ if (addTrackBtn){
       title, 
       artist:'', 
       src: url, 
-      cover: './Assets/card1img.jpeg',
+      cover: './card1img.jpeg',
       category: selectedCategory
     }); 
     saveSavedTracksToStorage(); 
