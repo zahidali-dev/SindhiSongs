@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #000;
+            color: #fff;
+        }
+        .test-item {
+            margin: 20px 0;
+            padding: 20px;
+            background: #222;
+            border-radius: 10px;
+        }
+        audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            background: #333;
+            border-radius: 5px;
+        }
+        .success { color: #0f0; }
+        .error { color: #f00; }
+    </style>
+</head>
+<body>
+    <h1>🎵 Sindhi Songs - Audio Test</h1>
+    <p>This page tests if your audio files load correctly.</p>
+    <p><strong>Server must be running!</strong> Open this at: <code>http://localhost:3000/test-audio.html</code></p>
+    
+    <div class="test-item">
+        <h2>Test 1: Sadam.mp3</h2>
+        <audio id="audio1" controls preload="auto">
+            <source src="./Assets/sadam.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+        <div class="status" id="status1">Loading...</div>
+    </div>
+    
+    <div class="test-item">
+        <h2>Test 2: Rajab.mp3</h2>
+        <audio id="audio2" controls preload="auto">
+            <source src="./Assets/rajab.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+        <div class="status" id="status2">Loading...</div>
+    </div>
+    
+    <div class="test-item">
+        <h2>File Paths</h2>
+        <div class="status">
+            <p><strong>Current Page:</strong> <span id="currentUrl"></span></p>
+            <p><strong>Sadam Path:</strong> <span id="sadamPath"></span></p>
+            <p><strong>Rajab Path:</strong> <span id="rajabPath"></span></p>
+        </div>
+    </div>
+    
+    <script>
+        const audio1 = document.getElementById('audio1');
+        const audio2 = document.getElementById('audio2');
+        const status1 = document.getElementById('status1');
+        const status2 = document.getElementById('status2');
+        
+        // Show current paths
+        document.getElementById('currentUrl').textContent = window.location.href;
+        document.getElementById('sadamPath').textContent = new URL('./Assets/sadam.mp3', window.location.href).href;
+        document.getElementById('rajabPath').textContent = new URL('./Assets/rajab.mp3', window.location.href).href;
+        
+        // Test audio 1
+        audio1.addEventListener('loadeddata', () => {
+            status1.className = 'status success';
+            status1.textContent = '✅ Audio 1 loaded successfully! Duration: ' + audio1.duration.toFixed(2) + 's';
+        });
+        audio1.addEventListener('error', (e) => {
+            status1.className = 'status error';
+            status1.textContent = '❌ Error loading audio 1: ' + (audio1.error ? audio1.error.code : 'unknown');
+        });
+        
+        // Test audio 2
+        audio2.addEventListener('loadeddata', () => {
+            status2.className = 'status success';
+            status2.textContent = '✅ Audio 2 loaded successfully! Duration: ' + audio2.duration.toFixed(2) + 's';
+        });
+        audio2.addEventListener('error', (e) => {
+            status2.className = 'status error';
+            status2.textContent = '❌ Error loading audio 2: ' + (audio2.error ? audio2.error.code : 'unknown');
+        });
+        
+        // Force load
+        setTimeout(() => {
+            audio1.load();
+            audio2.load();
+        }, 100);
+    </script>
+</body>
+</html>
